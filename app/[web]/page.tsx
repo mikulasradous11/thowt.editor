@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { vyzadujWeb } from "@/lib/auth";
+import { q } from "@/lib/db";
+import { kdy } from "@/lib/cas";
+
+export default async function WebPage({ params }: { params: Promise<{ web: string }> }) {
+  const { web: slug } = await params;
+  const { w } = await vyzadujWeb(slug);
+  const zmeny = await q<{ id: number; summary: string; user_name: string; created_at: Date; commit_url: string | null }>(
+    "SELECT id, summary, user_name, created_at, commit_url FROM changes WHERE site = $1 ORDER BY created_at DESC LIMIT 10",
+    [w.slug],
+  );
+  return (
+    <>
+      <p className="crumbs"><Link href="/">Moje weby</Link></p>
+      <h1>{w.nazev}</h1>
+      <div className="grid">
+        {w.moduly.some((m) => m.typ === "tydenni-menu") && (
+          <Link href={`/${w.slug}/menu`} className="panel card">
+            <h2>Týdenní menu</h2>
+            <p className="muted small">Nahrát nové menu na web</p>
+          </Link>
+        )}
+      </div>
+      <div className="panel">
+        <h2>Poslední změny</h2>
+        {zmeny.length === 0 ? (
+          <p className="muted small">Zatím žádné změny přes editor.</p>
+        ) : (
+          <table>
+            <tbody>
+              {zmeny.map((z) => (
+                <tr key={z.id}>
+                  <td>{z.summary}</td>
+                  <td className="muted small">{z.user_name}</td>
+                  <td className="muted small">{kdy(z.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </>
+  );
+}
