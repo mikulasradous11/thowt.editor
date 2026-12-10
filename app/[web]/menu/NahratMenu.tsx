@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import type { Stav } from "./actions";
 
 type Props = {
@@ -37,7 +38,9 @@ async function priprav(file: File, W: number, H: number): Promise<{ blob: Blob; 
 }
 
 export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl }: Props) {
-  const [stav, odeslat, ceka] = useActionState<Stav, FormData>(akce, {});
+  const [stav, setStav] = useState<Stav>({});
+  const [ceka, startTransition] = useTransition();
+  const router = useRouter();
   const [nahled, setNahled] = useState<{ url: string; blob: Blob; okraje: boolean; nazev: string } | null>(null);
   const [chyba, setChyba] = useState<string | null>(null);
   const [pripravuji, setPripravuji] = useState(false);
@@ -70,7 +73,20 @@ export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl }: 
     if (!nahled) return;
     const fd = new FormData();
     fd.set("menu", new File([nahled.blob], nahled.blob.type === "image/png" ? "menu.png" : "menu.jpg", { type: nahled.blob.type }));
-    startTransition(() => odeslat(fd));
+    startTransition(async () => {
+      try {
+        const r = await akce(stav, fd);
+        setStav(r);
+        if (r.ok) router.refresh(); // historie a „Teď v editoru“
+      } catch (e) {
+        // Výpadek spojení, nová verze editoru nasazená během práce apod.: stránka nesmí spadnout.
+        console.error(e);
+        setStav({
+          chyba:
+            "Spojení s editorem se přerušilo. Obnovte stránku a v historii zkontrolujte, jestli se menu uložilo; pokud ne, nahrajte ho znovu.",
+        });
+      }
+    });
   }
 
   return (

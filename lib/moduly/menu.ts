@@ -51,7 +51,7 @@ export async function upravMenu(vstup: Buffer, m: ModulMenu): Promise<Vysledek> 
 
   let png = await zaklad.clone().png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer();
   if (png.length > MAX_VYSTUP_B) {
-    png = await zaklad.clone().png({ compressionLevel: 9, palette: true, quality: 95, colours: 256 }).toBuffer();
+    png = await zaklad.clone().png({ compressionLevel: 9, palette: true, quality: 95, colours: 256, effort: 1 }).toBuffer();
   }
   if (png.length > MAX_VYSTUP_B) throw new MenuChyba("Obrázek se nepodařilo zmenšit pod 3 MB.");
 

@@ -97,14 +97,22 @@ export async function commitniSoubory(opts: {
   const token = await repoToken(owner, repo);
   const base = `/repos/${owner}/${repo}`;
 
+  // Stejný obsah (např. menu v src/ i dist/) se na GitHub posílá jen jednou.
+  const shaObsahu = new Map<Buffer, Promise<string>>();
+  const nahraj = (obsah: Buffer) => {
+    if (!shaObsahu.has(obsah)) {
+      shaObsahu.set(
+        obsah,
+        gh<{ sha: string }>(`${base}/git/blobs`, token, {
+          method: "POST",
+          json: { content: obsah.toString("base64"), encoding: "base64" },
+        }).then((b) => b.sha),
+      );
+    }
+    return shaObsahu.get(obsah)!;
+  };
   const bloby = await Promise.all(
-    opts.soubory.map(async (s) => {
-      const b = await gh<{ sha: string }>(`${base}/git/blobs`, token, {
-        method: "POST",
-        json: { content: s.obsah.toString("base64"), encoding: "base64" },
-      });
-      return { path: s.cesta, mode: "100644", type: "blob", sha: b.sha };
-    }),
+    opts.soubory.map(async (s) => ({ path: s.cesta, mode: "100644", type: "blob", sha: await nahraj(s.obsah) })),
   );
 
   for (let pokus = 0; pokus < 3; pokus++) {

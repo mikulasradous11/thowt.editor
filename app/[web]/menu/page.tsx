@@ -9,6 +9,8 @@ import { zverejnitMenu } from "./actions";
 import NahratMenu from "./NahratMenu";
 
 export const metadata: Metadata = { title: "Týdenní menu" };
+/** Úprava obrázku + zápis na GitHub (víc volání API) potřebuje rezervu. */
+export const maxDuration = 60;
 
 export default async function MenuPage({ params }: { params: Promise<{ web: string }> }) {
   const { web: slug } = await params;

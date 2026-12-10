@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { vyzadujWeb } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { commitniSoubory, GitHubChyba } from "@/lib/github";
@@ -18,7 +17,10 @@ export async function zverejnitMenu(slug: string, _: Stav, fd: FormData): Promis
   if (!(soubor instanceof File) || soubor.size === 0) return { chyba: "Vyberte obrázek s menu." };
 
   try {
-    const { png, okraje } = await upravMenu(Buffer.from(await soubor.arrayBuffer()), m);
+    const t0 = Date.now();
+    const vstup = Buffer.from(await soubor.arrayBuffer());
+    const { png, okraje } = await upravMenu(vstup, m);
+    const t1 = Date.now();
     const autor = `${u.name} přes THOWT editor`;
     const commit = await commitniSoubory({
       owner: w.owner,
@@ -28,12 +30,13 @@ export async function zverejnitMenu(slug: string, _: Stav, fd: FormData): Promis
       zprava: `Týdenní menu (${u.name} přes THOWT editor)`,
       autor: { name: autor, email: "editor@thowt.cz" },
     });
+    console.log(
+      `menu ${w.slug}: vstup ${Math.round(vstup.length / 1024)} kB, PNG ${Math.round(png.length / 1024)} kB, úprava ${t1 - t0} ms, GitHub ${Date.now() - t1} ms`,
+    );
     await q(
       "INSERT INTO changes (site, module, user_id, user_name, summary, commit_sha, commit_url) VALUES ($1, $2, $3, $4, $5, $6, $7)",
       [w.slug, "tydenni-menu", u.id, u.name, "Nové týdenní menu", commit.sha, commit.url],
     );
-    revalidatePath(`/${w.slug}`);
-    revalidatePath(`/${w.slug}/menu`);
     return {
       ok: okraje
         ? "Menu je odeslané. Obrázek měl jiný poměr stran, proto jsme doplnili bílé okraje. Na webu bude do 15 minut."
