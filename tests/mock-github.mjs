@@ -62,7 +62,10 @@ createServer(async (req, res) => {
       const idx = join(mkdtempSync(join(tmpdir(), "idx-")), "index");
       const env = { ...process.env, GIT_INDEX_FILE: idx };
       git(["read-tree", body.base_tree], { env });
-      for (const e of body.tree) git(["update-index", "--add", "--cacheinfo", `${e.mode},${e.sha},${e.path}`], { env });
+      for (const e of body.tree) {
+        if (e.sha === null) git(["update-index", "--force-remove", e.path], { env });
+        else git(["update-index", "--add", "--cacheinfo", `${e.mode},${e.sha},${e.path}`], { env });
+      }
       const sha = git(["write-tree"], { env }).toString().trim();
       return send(res, 201, { sha });
     }
@@ -81,6 +84,18 @@ createServer(async (req, res) => {
       }
       git(["update-ref", `refs/heads/${m[1]}`, body.sha, old]);
       return send(res, 200, { object: { sha: body.sha } });
+    }
+    if ((m = p.match(/\/contents\/(.+)$/)) && !String(req.headers.accept).includes("raw")) {
+      const ref = url.searchParams.get("ref");
+      let typ = "";
+      try { typ = git(["cat-file", "-t", `${ref}:${m[1]}`]).toString().trim(); } catch { return send(res, 404, { message: "Not Found" }); }
+      if (typ !== "tree") return send(res, 200, { type: "file", path: m[1] });
+      const list = git(["ls-tree", "-l", `${ref}:${m[1]}`]).toString().trim().split("\n").filter(Boolean).map((l) => {
+        const [meta, name] = l.split("\t");
+        const [, t, sha, size] = meta.split(/\s+/);
+        return { name, path: `${m[1]}/${name}`, type: t === "tree" ? "dir" : "file", sha, size: Number(size) || 0 };
+      });
+      return send(res, 200, list);
     }
     if ((m = p.match(/\/contents\/(.+)$/))) {
       try {

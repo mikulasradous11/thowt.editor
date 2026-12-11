@@ -90,6 +90,29 @@ export async function repoToken(owner: string, repo: string): Promise<string> {
 
 export type Soubor = { cesta: string; obsah: Buffer };
 
+export type PolozkaSlozky = { name: string; path: string; type: "file" | "dir"; sha: string; size: number };
+
+/** Obsah složky ve větvi (jen přímí potomci). Neexistující složka = prázdný seznam. */
+export async function seznamSlozky(owner: string, repo: string, vetev: string, cesta: string): Promise<PolozkaSlozky[]> {
+  const token = await repoToken(owner, repo);
+  const res = await volej(
+    `${API()}/repos/${owner}/${repo}/contents/${cesta.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(vetev)}`,
+    {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "thowt-editor",
+      },
+      cache: "no-store",
+    },
+  );
+  if (res.status === 404) return [];
+  if (!res.ok) throw new GitHubChyba(`GitHub ${res.status} při čtení složky ${cesta}`, res.status);
+  const data = await res.json();
+  return Array.isArray(data) ? data.map((x: any) => ({ name: x.name, path: x.path, type: x.type, sha: x.sha, size: x.size })) : [];
+}
+
 /**
  * Jeden commit s více soubory do větve (Git Data API).
  * Když mezitím někdo pushnul, zkusí to znovu nad novým stavem (bez force).
@@ -99,6 +122,8 @@ export async function commitniSoubory(opts: {
   repo: string;
   vetev: string;
   soubory: Soubor[];
+  /** Cesty souborů, které commit smaže. */
+  smazat?: string[];
   zprava: string;
   autor: { name: string; email: string };
 }): Promise<{ sha: string; url: string }> {
@@ -120,9 +145,10 @@ export async function commitniSoubory(opts: {
     }
     return shaObsahu.get(obsah)!;
   };
-  const bloby = await Promise.all(
+  const bloby: { path: string; mode: string; type: string; sha: string | null }[] = await Promise.all(
     opts.soubory.map(async (s) => ({ path: s.cesta, mode: "100644", type: "blob", sha: await nahraj(s.obsah) })),
   );
+  for (const cesta of opts.smazat ?? []) bloby.push({ path: cesta, mode: "100644", type: "blob", sha: null });
 
   for (let pokus = 0; pokus < 3; pokus++) {
     const ref = await gh<{ object: { sha: string } }>(`${base}/git/ref/heads/${encodeURIComponent(vetev)}`, token);

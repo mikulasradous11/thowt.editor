@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { vyzadujUzivatele } from "@/lib/auth";
-import { WEBY } from "@/lib/weby";
+import { WEBY, nazevModulu } from "@/lib/weby";
 
 export default async function Home() {
   const u = await vyzadujUzivatele();
@@ -22,7 +22,7 @@ export default async function Home() {
                 <span className="tag plan">Připravujeme</span>
               ) : (
                 <p className="small karta-moduly">
-                  {w.moduly.map((m) => (m.typ === "tydenni-menu" ? "Týdenní menu" : "Oznámení")).join(" · ")}
+                  {w.moduly.map(nazevModulu).join(" · ")}
                 </p>
               )}
             </Link>

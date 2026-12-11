@@ -35,6 +35,18 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
             <p className="muted small">Lišta na webu, např. „Přes svátky máme zavřeno“</p>
           </Link>
         )}
+        {w.moduly.some((m) => m.typ === "blog") && (
+          <Link href={`/${w.slug}/blog`} className="panel card">
+            <h2>Blog</h2>
+            <p className="muted small">Články, novinky a případové studie</p>
+          </Link>
+        )}
+        {w.moduly.some((m) => m.typ === "cenik") && (
+          <Link href={`/${w.slug}/cenik`} className="panel card">
+            <h2>Ceník</h2>
+            <p className="muted small">Ceny služeb – propíší se na celý web</p>
+          </Link>
+        )}
         {w.pripravujeme?.map((m) => (
           <div key={m.nazev} className="panel card neaktivni" aria-disabled="true">
             <h2>{m.nazev}</h2>

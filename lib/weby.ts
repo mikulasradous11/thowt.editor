@@ -21,7 +21,23 @@ export type ModulOznameni = {
   jazyky: { kod: string; nazev: string }[];
 };
 
-export type Modul = ModulMenu | ModulOznameni;
+export type ModulBlog = {
+  typ: "blog";
+  /** Složka s články (každý článek = <adresa>.md). */
+  slozka: string;
+  /** Kam editor ukládá nahrané fotky (v repozitáři) a jak se na ně odkazuje na webu. */
+  fotky: string;
+  fotkyWeb: string;
+  /** Další složky s fotkami, ze kterých jde vybírat (repo cesta → webová cesta). */
+  galerie: { cesta: string; web: string; vzor?: string }[];
+};
+
+export type ModulCenik = {
+  typ: "cenik";
+  cesta: string;
+};
+
+export type Modul = ModulMenu | ModulOznameni | ModulBlog | ModulCenik;
 
 export type Web = {
   slug: string;
@@ -73,13 +89,22 @@ export const WEBY: Web[] = [
     owner: "mikulasradous11",
     repo: "nekopu.cz-test",
     vetev: () => process.env.NEKOPU_BRANCH || "main",
-    zpozdeni: "do 4 hodin",
-    moduly: [], // zatím jen ukázka; modul Blog přijde po zavedení generátoru blogu ve webu
-    pripravujeme: [
-      { nazev: "Blog", popis: "Nové články, úpravy textů a fotek, koncept a zveřejnění." },
-      { nazev: "Oznámení", popis: "Lišta na webu, např. dovolená nebo nová služba." },
+    zpozdeni: "během pár minut",
+    moduly: [
+      {
+        typ: "blog",
+        slozka: "content/blog",
+        fotky: "src/assets/blog",
+        fotkyWeb: "/assets/blog/",
+        galerie: [
+          { cesta: "src/assets/blog", web: "/assets/blog/" },
+          { cesta: "src/assets", web: "/assets/", vzor: "\\.jpe?g$" },
+        ],
+      },
+      { typ: "cenik", cesta: "content/cenik.json" },
     ],
-  }
+    pripravujeme: [{ nazev: "Oznámení", popis: "Lišta na webu, např. dovolená nebo nová služba." }],
+  },
 ];
 
 export function web(slug: string): Web | null {
@@ -88,6 +113,18 @@ export function web(slug: string): Web | null {
 
 export function modulMenu(w: Web): ModulMenu | null {
   return (w.moduly.find((m) => m.typ === "tydenni-menu") as ModulMenu | undefined) ?? null;
+}
+
+export function modulBlog(w: Web): ModulBlog | null {
+  return (w.moduly.find((m) => m.typ === "blog") as ModulBlog | undefined) ?? null;
+}
+
+export function modulCenik(w: Web): ModulCenik | null {
+  return (w.moduly.find((m) => m.typ === "cenik") as ModulCenik | undefined) ?? null;
+}
+
+export function nazevModulu(m: Modul): string {
+  return { "tydenni-menu": "Týdenní menu", oznameni: "Oznámení", blog: "Blog", cenik: "Ceník" }[m.typ];
 }
 
 export function modulOznameni(w: Web): ModulOznameni | null {
