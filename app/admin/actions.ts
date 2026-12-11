@@ -8,10 +8,17 @@ import { WEBY } from "@/lib/weby";
 
 export type Stav = { chyba?: string; heslo?: string; komu?: string; hodnoty?: { name: string; email: string; weby: string[]; admin: boolean } };
 
+/** Záznam do přehledu změn (Můj účet → Přehled), web "_ucty" = správa účtů. */
+async function zapis(ja: { id: number; name: string }, summary: string) {
+  await q("INSERT INTO changes (site, module, user_id, user_name, summary) VALUES ('_ucty', 'ucty', $1, $2, $3)", [ja.id, ja.name, summary]);
+}
+
+const nazvyWebu = (weby: string[]) => weby.map((s) => WEBY.find((w) => w.slug === s)?.nazev ?? s).join(", ") || "žádné";
+
 const platneWeby = (fd: FormData) => fd.getAll("weby").map(String).filter((s) => WEBY.some((w) => w.slug === s));
 
 export async function zalozitUzivatele(_: Stav, fd: FormData): Promise<Stav> {
-  await vyzadujAdmina();
+  const ja = await vyzadujAdmina();
   const name = String(fd.get("name") ?? "").trim();
   const email = normalizujEmail(String(fd.get("email") ?? ""));
   const isAdmin = fd.get("admin") === "on";
@@ -26,12 +33,13 @@ export async function zalozitUzivatele(_: Stav, fd: FormData): Promise<Stav> {
     [email, name, await zahashuj(heslo), isAdmin],
   );
   for (const w of weby) await q("INSERT INTO user_sites (user_id, site) VALUES ($1, $2)", [u!.id, w]);
+  await zapis(ja, `Nový účet: ${name} (${isAdmin ? "správce" : nazvyWebu(weby)})`);
   revalidatePath("/admin");
   return { heslo, komu: `${name} (${email})` };
 }
 
 export async function resetovatHeslo(_: Stav, fd: FormData): Promise<Stav> {
-  await vyzadujAdmina();
+  const ja = await vyzadujAdmina();
   const id = Number(fd.get("id"));
   const u = await one<{ name: string; email: string }>("SELECT name, email FROM users WHERE id = $1", [id]);
   if (!u) return { chyba: "Uživatel neexistuje." };
@@ -39,16 +47,20 @@ export async function resetovatHeslo(_: Stav, fd: FormData): Promise<Stav> {
   await q("UPDATE users SET password_hash = $1, must_change_password = TRUE WHERE id = $2", [await zahashuj(heslo), id]);
   await q("DELETE FROM login_attempts WHERE email = $1", [u.email]);
   await zrusVsechnySessions(id);
+  await zapis(ja, `Nové dočasné heslo: ${u.name}`);
   revalidatePath("/admin");
   return { heslo, komu: `${u.name} (${u.email})` };
 }
 
 export async function ulozitWeby(fd: FormData) {
-  await vyzadujAdmina();
+  const ja = await vyzadujAdmina();
   const id = Number(fd.get("id"));
   const weby = platneWeby(fd);
+  const u = await one<{ name: string }>("SELECT name FROM users WHERE id = $1", [id]);
+  if (!u) return;
   await q("DELETE FROM user_sites WHERE user_id = $1", [id]);
   for (const w of weby) await q("INSERT INTO user_sites (user_id, site) VALUES ($1, $2)", [id, w]);
+  await zapis(ja, `Přístupy ${u.name}: ${nazvyWebu(weby)}`);
   revalidatePath("/admin");
 }
 
@@ -56,7 +68,9 @@ export async function prepnoutAktivni(fd: FormData) {
   const ja = await vyzadujAdmina();
   const id = Number(fd.get("id"));
   if (id === ja.id) return; // sám sebe nezablokuje
-  await q("UPDATE users SET disabled = NOT disabled WHERE id = $1", [id]);
+  const u = await one<{ name: string; disabled: boolean }>("UPDATE users SET disabled = NOT disabled WHERE id = $1 RETURNING name, disabled", [id]);
+  if (!u) return;
   await zrusVsechnySessions(id);
+  await zapis(ja, `${u.disabled ? "Zablokovaný" : "Odblokovaný"} účet: ${u.name}`);
   revalidatePath("/admin");
 }

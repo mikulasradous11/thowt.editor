@@ -74,6 +74,7 @@ export async function zalozSession(userId: number) {
     [sha(token), userId, String(SESSION_DNI)],
   );
   await q("DELETE FROM sessions WHERE expires_at < now()");
+  await q("UPDATE users SET last_login_at = now() WHERE id = $1", [userId]);
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

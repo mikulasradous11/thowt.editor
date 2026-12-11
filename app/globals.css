@@ -349,3 +349,48 @@ input.spatne { border-color: var(--err); background: var(--err-bg); }
 .odebrat:disabled { opacity: 0.3; cursor: default; }
 .ulozit-lista { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin: 0 -4px 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 -4px 20px rgba(26, 33, 40, 0.06); }
 .cenik-tab .hlavicka { margin-bottom: 14px; }
+
+/* ---------- Přehled změn pro správce (Můj účet, /ucet/zmeny) ---------- */
+.ucet-siroky .ucet-dva { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.ucet-siroky .ucet-dva > .panel { margin-bottom: 0; }
+.ucet-siroky .ucet-dva { margin-bottom: 20px; }
+.panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.panel-hlava h2 { margin: 0; }
+.prehled h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin: 26px 0 4px; }
+.kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kpi > div { background: var(--bg-elev); border-radius: 12px; padding: 14px 16px; }
+.kpi strong { display: block; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.kpi span { font-size: 0.82rem; color: var(--muted); }
+.tab-scroll { overflow-x: auto; }
+table.zmeny { min-width: 620px; }
+.nowrap { white-space: nowrap; }
+.block { display: block; }
+tr.ztlumene td { opacity: 0.55; }
+.filtr { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.filtr label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; flex: 1 1 160px; margin: 0; }
+.filtr-tlacitka { display: flex; gap: 8px; }
+.strankovani { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 0; }
+.filtr select { font: inherit; font-weight: 400; font-size: 0.95rem; padding: 10px 36px 10px 12px; min-height: 46px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink); width: 100%;
+  appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a2128' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.filtr .btn { min-height: 46px; }
+@media (max-width: 640px) {
+  /* Změny na telefonu jako karty: co → pod tím kdy/web/kdo */
+  table.zmeny { min-width: 0; }
+  table.zmeny thead { display: none; }
+  table.zmeny tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.zmeny td { border: 0; padding: 0; }
+  table.zmeny td:nth-child(3) { grid-column: 1 / -1; order: -1; font-weight: 600; }
+  table.zmeny td:nth-child(1) .block { display: none; }
+  table.zmeny td:nth-child(2) { text-align: right; }
+  table.zmeny td:nth-child(2) .block { display: inline; }
+  table.zmeny td:nth-child(2) .block::before { content: " · "; }
+  table.zmeny td:nth-child(5) { text-align: right; }
+  table.lide th:nth-child(4), table.lide td:nth-child(4) { display: none; }
+  .filtr-tlacitka { width: 100%; }
+  .filtr-tlacitka .btn { flex: 1; }
+}
+@media (max-width: 560px) {
+  .kpi { grid-template-columns: 1fr; }
+  .kpi > div { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; }
+  .kpi strong { font-size: 1.4rem; display: inline; }
+}
