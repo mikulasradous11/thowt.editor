@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1a2128"/>
-  <rect x="12" y="12" width="40" height="40" fill="none" stroke="#ffffff" stroke-width="3"/>
-  <rect x="20" y="21" width="24" height="6" fill="#ffffff"/>
-  <rect x="29" y="21" width="6" height="23" fill="#ffffff"/>
-  <rect x="38" y="40" width="9" height="4" fill="#4cc9ff"/>
+  <!-- THOWT editor: sourozenec faviconu thowtproductions.com ("E" místo "T", Inter ExtraBold v křivkách) -->
+  <rect width="64" height="64" rx="14" ry="14" fill="#070809"/>
+  <path d="M22.55 48H42.72V42.38H29.44V36.05H41.69V30.54H29.44V24.52H42.74V18.9H22.55Z" fill="#4cc9ff"/>
+  <circle cx="48" cy="16" r="3.5" fill="#4cc9ff"/>
 </svg>
