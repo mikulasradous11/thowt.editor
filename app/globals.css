@@ -351,21 +351,25 @@ input.spatne { border-color: var(--err); background: var(--err-bg); }
 .cenik-tab .hlavicka { margin-bottom: 14px; }
 
 /* ---------- Přehled změn pro správce (Můj účet, /ucet/zmeny) ---------- */
-.ucet-siroky .ucet-dva { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-.ucet-siroky .ucet-dva > .panel { margin-bottom: 0; }
-.ucet-siroky .ucet-dva { margin-bottom: 20px; }
-.panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.panel-hlava h2 { margin: 0; }
-.prehled h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin: 26px 0 4px; }
-.kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.kpi > div { background: var(--bg-elev); border-radius: 12px; padding: 14px 16px; }
-.kpi strong { display: block; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-.kpi span { font-size: 0.82rem; color: var(--muted); }
+.ucet-se-strankou { display: grid; grid-template-columns: minmax(0, 520px) minmax(280px, 360px); gap: 40px; align-items: start; justify-content: space-between; }
+.feed { position: sticky; top: 24px; margin-top: 52px; padding: 22px 22px 18px; }
+.feed h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.feed ol { list-style: none; margin: 0; padding: 0; max-height: 62vh; overflow-y: auto; }
+.feed li { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.feed li:last-child { border-bottom: 0; }
+.feed-co { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+.feed-meta { font-size: 0.78rem; color: var(--muted); }
+.feed-meta a { color: var(--muted); }
+.feed-vse { display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+@media (max-width: 860px) {
+  .ucet-se-strankou { grid-template-columns: 1fr; gap: 0; }
+  .feed { position: static; margin-top: 0; }
+  .feed ol { max-height: none; }
+}
 .tab-scroll { overflow-x: auto; }
 table.zmeny { min-width: 620px; }
 .nowrap { white-space: nowrap; }
 .block { display: block; }
-tr.ztlumene td { opacity: 0.55; }
 .filtr { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
 .filtr label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; flex: 1 1 160px; margin: 0; }
 .filtr-tlacitka { display: flex; gap: 8px; }
@@ -385,12 +389,6 @@ tr.ztlumene td { opacity: 0.55; }
   table.zmeny td:nth-child(2) .block { display: inline; }
   table.zmeny td:nth-child(2) .block::before { content: " · "; }
   table.zmeny td:nth-child(5) { text-align: right; }
-  table.lide th:nth-child(4), table.lide td:nth-child(4) { display: none; }
   .filtr-tlacitka { width: 100%; }
   .filtr-tlacitka .btn { flex: 1; }
-}
-@media (max-width: 560px) {
-  .kpi { grid-template-columns: 1fr; }
-  .kpi > div { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; }
-  .kpi strong { font-size: 1.4rem; display: inline; }
 }
