@@ -6,3 +6,11 @@ export const SPRAVCE = {
 };
 
 export const whatsappOdkaz = (cislo: string) => `https://wa.me/${cislo.replace(/[^\d]/g, "")}`;
+
+/** Autor editoru – patička a přihlášení. */
+export const FIRMA = {
+  nazev: "THOWT Productions s.r.o.",
+  web: "https://thowtproductions.com/",
+  webText: "thowtproductions.com",
+  popis: "videoprodukce a digitální projekty",
+};

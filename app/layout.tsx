@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { aktualniUzivatel } from "@/lib/auth";
 import { odhlasit } from "./login/actions";
+import Paticka from "@/components/Paticka";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main className="wrap">{children}</main>
+        <Paticka />
       </body>
     </html>
   );

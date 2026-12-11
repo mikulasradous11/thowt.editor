@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { vyzadujUzivatele } from "@/lib/auth";
+import { WEBY } from "@/lib/weby";
 import HesloForm from "./HesloForm";
 import KontaktSpravce from "@/components/KontaktSpravce";
 import Zpet from "@/components/Zpet";
@@ -15,6 +16,25 @@ export default async function UcetPage() {
       <p className="muted">{u.name} · {u.email}</p>
       {u.must_change_password && (
         <p className="msg info">Přihlásili jste se dočasným heslem. Než budete pokračovat, zvolte si vlastní.</p>
+      )}
+      {!u.must_change_password && (
+        <div className="panel">
+          <h2>Typ účtu</h2>
+          <p className="typ-uctu">
+            <span className={u.is_admin ? "tag admin" : "tag"}>{u.is_admin ? "Správce" : "Uživatel"}</span>
+          </p>
+          <p className="muted small">
+            {u.is_admin
+              ? "Vidíte všechny weby, zakládáte účty, nastavujete přístupy a obnovujete hesla."
+              : "Upravujete obsah webů, ke kterým vám správce dal přístup. Účty a přístupy spravuje správce."}
+          </p>
+          <p className="small" style={{ margin: 0 }}>
+            <strong>Přístup k webům:</strong>{" "}
+            {u.is_admin
+              ? "všechny"
+              : WEBY.filter((w) => u.weby.includes(w.slug)).map((w) => w.nazev).join(", ") || "zatím žádný"}
+          </p>
+        </div>
       )}
       <div className="panel">
         <h2>Změna hesla</h2>

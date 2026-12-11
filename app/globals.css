@@ -256,3 +256,21 @@ main.wrap > h1, .hlavicka h1 { margin-top: 4px; }
 .card.neaktivni h2 { color: var(--soft); }
 .karta-moduly { margin: 0; color: var(--soft); font-weight: 500; }
 .card p.muted { margin-bottom: 10px; }
+
+/* patička */
+body { display: flex; flex-direction: column; }
+main.wrap { flex: 1; width: 100%; }
+.paticka { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+.paticka .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+.paticka a { color: var(--soft); text-decoration: none; }
+.paticka a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.paticka-built a { color: var(--ink); font-weight: 700; }
+.paticka .wrap > a:last-child { margin-left: auto; }
+@media (max-width: 640px) { .paticka .wrap > a:last-child { margin-left: 0; } }
+
+/* přihlášení – o firmě */
+.o-firme { margin: 18px 0 0; text-align: center; color: var(--muted); }
+.o-firme p { margin: 0 auto 4px; max-width: none; }
+.o-firme a { color: var(--soft); font-weight: 600; }
+.typ-uctu { margin: 0 0 8px; }
+.typ-uctu .tag { font-size: 0.85rem; padding: 4px 14px; }
