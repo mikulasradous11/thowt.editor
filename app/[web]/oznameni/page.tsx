@@ -6,6 +6,7 @@ import { dnes, nactiListy, stavListy, zobrazenaDnes, type Lista, type Stav as St
 import { modulOznameni } from "@/lib/weby";
 import { prepnoutListu, smazatListu } from "./actions";
 import AkceListy from "./AkceListy";
+import ChybaHlaska from "@/components/ChybaHlaska";
 
 export const metadata: Metadata = { title: "Oznámení" };
 export const maxDuration = 60;
@@ -64,7 +65,7 @@ export default async function OznameniPage({
         <p className="msg info small">Zkušební režim: změny se ukládají do větve <code>{vetev}</code> a na ostrý web se nedostanou.</p>
       )}
       {ulozeno && <p className="msg ok" role="status">Uloženo. Na webu se změna projeví {w.zpozdeni}.</p>}
-      {chyba && <p className="msg err" role="alert">{chyba}</p>}
+      {chyba && <ChybaHlaska text={chyba} />}
 
       {!chyba && listy.length === 0 && (
         <div className="panel"><p className="muted">Zatím tu není žádná lišta.</p></div>

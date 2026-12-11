@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { vyzadujUzivatele } from "@/lib/auth";
 import HesloForm from "./HesloForm";
+import KontaktSpravce from "@/components/KontaktSpravce";
 
 export const metadata: Metadata = { title: "Můj účet" };
 
@@ -16,6 +17,10 @@ export default async function UcetPage() {
       <div className="panel">
         <h2>Změna hesla</h2>
         <HesloForm prvni={u.must_change_password} />
+      </div>
+      <div className="panel">
+        <h2>Pomoc</h2>
+        <KontaktSpravce uvod="V případě poruchy nebo dotazů kontaktujte správce editoru:" className="kontakt" />
       </div>
     </div>
   );

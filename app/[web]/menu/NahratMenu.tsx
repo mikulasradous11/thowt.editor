@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Stav } from "./actions";
+import ChybaHlaska from "@/components/ChybaHlaska";
 
 type Props = {
   akce: (s: Stav, fd: FormData) => Promise<Stav>;
@@ -96,7 +97,7 @@ export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl, zp
         <h2 id="nove">Nové menu</h2>
         <p className="muted small">Na webu se objeví {zpozdeni} po zveřejnění, nahrávejte ho proto s předstihem.</p>
         {stav.ok && <p className="msg ok" role="status">{stav.ok}</p>}
-        {(chyba || stav.chyba) && <p className="msg err" role="alert">{chyba || stav.chyba}</p>}
+        {(chyba || stav.chyba) && <ChybaHlaska text={(chyba || stav.chyba)!} />}
 
         {!nahled ? (
           <label

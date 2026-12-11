@@ -9,17 +9,27 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1d1d1b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f3ede1" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const u = await aktualniUzivatel().catch(() => null);
   return (
     <html lang="cs">
+      <head>
+        {/* písmo jako na thowtproductions.com */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+        />
+      </head>
       <body>
         <header className="top">
           <div className="wrap">
-            <Link className="logo" href="/">
-              THOWT<span>·</span>EDITOR
+            <Link className="logo" href="/" aria-label="THOWT editor – úvod">
+              <img src="/logo-thowt.png" alt="THOWT Productions" width={68} height={34} />
+              <span>editor</span>
             </Link>
             {u && (
               <nav aria-label="Hlavní">

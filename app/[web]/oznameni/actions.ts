@@ -20,8 +20,8 @@ async function zapisZmenu(site: string, userId: number, name: string, summary: s
 function chyba(e: unknown, kde: string): Stav {
   if (e instanceof ListaChyba) return { chyba: e.message };
   console.error(kde, e);
-  if (e instanceof GitHubChyba) return { chyba: "Nepodařilo se uložit na GitHub. Zkuste to za chvíli znovu, případně dejte vědět správci." };
-  return { chyba: "Něco se pokazilo. Zkuste to znovu, případně dejte vědět správci." };
+  if (e instanceof GitHubChyba) return { chyba: "Nepodařilo se uložit na GitHub. Zkuste to za chvíli znovu." };
+  return { chyba: "Něco se pokazilo. Zkuste to znovu." };
 }
 
 /** Nová lišta (id = null) nebo úprava existující. Data posílá formulář jako JSON. */

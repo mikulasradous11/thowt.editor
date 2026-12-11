@@ -2,12 +2,13 @@
 
 import { useActionState } from "react";
 import { zmenitHeslo, type Stav } from "./actions";
+import ChybaHlaska from "@/components/ChybaHlaska";
 
 export default function HesloForm({ prvni }: { prvni: boolean }) {
   const [stav, akce, ceka] = useActionState<Stav, FormData>(zmenitHeslo, {});
   return (
     <form action={akce}>
-      {stav.chyba && <p className="msg err" role="alert">{stav.chyba}</p>}
+      {stav.chyba && <ChybaHlaska text={stav.chyba} />}
       {stav.ok && <p className="msg ok" role="status">Heslo je změněné. Ostatní zařízení jsme odhlásili.</p>}
       <div className="field">
         <label htmlFor="stare">{prvni ? "Dočasné heslo od správce" : "Současné heslo"}</label>

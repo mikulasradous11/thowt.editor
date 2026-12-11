@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Stav } from "./actions";
+import ChybaHlaska from "@/components/ChybaHlaska";
 
 type Props = {
   upravitUrl: string;
@@ -49,7 +50,7 @@ export default function AkceListy({ upravitUrl, zapnuto, nadpis, prepnout, smaza
         </button>
       </div>
       {ceka && <p className="muted small">Ukládám…</p>}
-      {chyba && <p className="msg err small" role="alert" style={{ marginTop: 8 }}>{chyba}</p>}
+      {chyba && <ChybaHlaska text={chyba} className="small odsad" />}
     </div>
   );
 }

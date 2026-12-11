@@ -35,9 +35,18 @@ export function appJwt(now = Math.floor(Date.now() / 1000)): string {
   return `${head}.${body}.${b64url(sig)}`;
 }
 
+/** fetch, u kterého se i výpadek spojení hlásí jako GitHubChyba. */
+async function volej(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (e) {
+    throw new GitHubChyba(`GitHub nedostupný (${url.replace(API(), "")}): ${(e as Error).message}`);
+  }
+}
+
 async function gh<T = any>(path: string, token: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
   const { json, ...rest } = init;
-  const res = await fetch(API() + path, {
+  const res = await volej(API() + path, {
     ...rest,
     headers: {
       Accept: "application/vnd.github+json",
@@ -152,7 +161,7 @@ export async function commitniSoubory(opts: {
 /** Aktuální obsah souboru ve větvi (pro náhled toho, co je teď na webu). */
 export async function nactiSoubor(owner: string, repo: string, vetev: string, cesta: string): Promise<Buffer | null> {
   const token = await repoToken(owner, repo);
-  const res = await fetch(
+  const res = await volej(
     `${API()}/repos/${owner}/${repo}/contents/${cesta.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(vetev)}`,
     {
       headers: {

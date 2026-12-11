@@ -46,7 +46,7 @@ export async function zverejnitMenu(slug: string, _: Stav, fd: FormData): Promis
   } catch (e) {
     if (e instanceof MenuChyba) return { chyba: e.message };
     console.error("zverejnitMenu", e);
-    if (e instanceof GitHubChyba) return { chyba: "Nepodařilo se uložit menu na GitHub. Zkuste to za chvíli znovu, případně dejte vědět správci." };
-    return { chyba: "Něco se pokazilo. Zkuste to znovu, případně dejte vědět správci." };
+    if (e instanceof GitHubChyba) return { chyba: "Nepodařilo se uložit menu na GitHub. Zkuste to za chvíli znovu." };
+    return { chyba: "Něco se pokazilo. Zkuste to znovu." };
   }
 }

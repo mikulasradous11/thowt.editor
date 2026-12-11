@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Stav } from "./actions";
+import ChybaHlaska from "@/components/ChybaHlaska";
 
 type Texty = Record<string, string>;
 type Data = { zapnuto: boolean; od: string; do: string; nadpis: Texty; text: Texty };
@@ -66,7 +67,7 @@ export default function ListaForm({ akce, vychozi, jazyky, zpetUrl, zpozdeni, ma
   return (
     <form onSubmit={ulozit} className="lista-layout">
       <section className="panel">
-        {chyba && <p className="msg err" role="alert">{chyba}</p>}
+        {chyba && <ChybaHlaska text={chyba} />}
 
         <label className="check prepinac">
           <input type="checkbox" checked={data.zapnuto} onChange={(e) => set({ zapnuto: e.target.checked })} />
