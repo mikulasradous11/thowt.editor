@@ -22,7 +22,7 @@ export default async function Home() {
                 <span className="tag plan">Připravujeme</span>
               ) : (
                 <p className="small karta-moduly">
-                  {w.moduly.map(nazevModulu).join(" · ")}
+                  {w.moduly.map(nazevModulu).join(", ")}
                 </p>
               )}
             </Link>

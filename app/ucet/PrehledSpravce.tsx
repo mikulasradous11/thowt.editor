@@ -16,17 +16,17 @@ export default async function PrehledSpravce() {
             <li key={z.id}>
               <span className="feed-co">{z.summary}</span>
               <span className="feed-meta">
-                {nazevWebu(z.site)} · {nazevModulu(z.module)}
+                {nazevWebu(z.site)}, {nazevModulu(z.module).toLowerCase()}
               </span>
               <span className="feed-meta">
-                {z.user_name} · <time dateTime={new Date(z.created_at).toISOString()} title={kdy(z.created_at)}>{relativne(z.created_at)}</time>
-                {z.commit_url && <> · <a href={z.commit_url} target="_blank" rel="noreferrer">GitHub ↗</a></>}
+                {z.user_name}, <time dateTime={new Date(z.created_at).toISOString()} title={kdy(z.created_at)}>{relativne(z.created_at)}</time>
+                {z.commit_url && <a className="odkaz-gh" href={z.commit_url} target="_blank" rel="noreferrer">GitHub ↗</a>}
               </span>
             </li>
           ))}
         </ol>
       )}
-      <Link href="/ucet/zmeny" className="feed-vse">Všechny změny →</Link>
+      <Link href="/ucet/zmeny" className="feed-vse">Všechny změny</Link>
     </aside>
   );
 }

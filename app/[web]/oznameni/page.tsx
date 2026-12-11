@@ -70,7 +70,7 @@ export default async function OznameniPage({
       {chyba && <ChybaHlaska text={chyba} />}
 
       {!chyba && listy.length === 0 && (
-        <div className="panel"><p className="muted">Zatím tu není žádná lišta.</p></div>
+        <div className="panel prazdne"><p className="muted">Zatím tu není žádná lišta. Novou přidáte tlačítkem Nová lišta.</p></div>
       )}
 
       {serazene.length > 0 && (

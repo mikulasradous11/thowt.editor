@@ -43,7 +43,7 @@ export default async function BlogPage({ params, searchParams }: { params: Promi
       <p className="muted">Novinky, případové studie a články o technologii. Zveřejněný článek se na webu objeví {w.zpozdeni}.</p>
       {smazano && <p className="msg ok" role="status">Článek je smazaný.</p>}
       {chyba && <ChybaHlaska text={chyba} />}
-      {!chyba && clanky.length === 0 && <div className="panel"><p className="muted">Zatím tu není žádný článek.</p></div>}
+      {!chyba && clanky.length === 0 && <div className="panel prazdne"><p className="muted">Zatím tu není žádný článek. Nový napíšete tlačítkem Nový článek.</p></div>}
       {clanky.length > 0 && (
         <div className="panel" style={{ overflowX: "auto" }}>
           <table className="listy">

@@ -14,9 +14,8 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
   return (
     <>
       {(u.is_admin || u.weby.length > 1) && <Zpet href="/" kam="Moje weby" />}
-      <p className="crumbs"><Link href="/">Moje weby</Link></p>
       <h1>{w.nazev}</h1>
-      <p className="muted small" style={{ marginTop: -6 }}>
+      <p className="podnadpis">
         <a href={w.adresa} target="_blank" rel="noreferrer">{new URL(w.adresa).host} ↗</a>
       </p>
       {w.moduly.length === 0 && (
@@ -55,7 +54,7 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
           </div>
         ))}
       </div>
-      <div className="panel">
+      <section className="sekce">
         <h2>Poslední změny</h2>
         {zmeny.length === 0 ? (
           <p className="muted small">Zatím žádné změny přes editor.</p>
@@ -72,7 +71,7 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
             </tbody>
           </table>
         )}
-      </div>
+      </section>
     </>
   );
 }

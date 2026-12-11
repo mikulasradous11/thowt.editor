@@ -23,7 +23,7 @@ export default async function LoginPage() {
           THOWT editor je redakční systém pro weby našich klientů. Built by <strong>THOWT</strong>.
         </p>
         <p>
-          <strong>{FIRMA.nazev}</strong> · {FIRMA.popis} ·{" "}
+          <strong>{FIRMA.nazev}</strong>, {FIRMA.popis}.<br />
           <a href={FIRMA.web} target="_blank" rel="noreferrer">{FIRMA.webText} ↗</a>
         </p>
       </div>

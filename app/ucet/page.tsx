@@ -15,7 +15,7 @@ export default async function UcetPage() {
     <div className={spravce ? "ucet-hlavni" : undefined}>
       {!u.must_change_password && <Zpet href="/" kam="Moje weby" />}
       <h1>{u.must_change_password ? "Nastavte si vlastní heslo" : "Můj účet"}</h1>
-      <p className="muted">{u.name} · {u.email}</p>
+      <p className="podnadpis">{u.email}</p>
       {u.must_change_password && (
         <p className="msg info">Přihlásili jste se dočasným heslem. Než budete pokračovat, zvolte si vlastní.</p>
       )}
