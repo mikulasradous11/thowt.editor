@@ -12,7 +12,7 @@ export default async function LoginPage() {
     <div className="narrow" style={{ margin: "6vh auto 0" }}>
       <div className="panel">
         <img className="login-logo" src="/logo-thowt.png" alt="THOWT Productions" width={120} height={59} />
-        <h1>Přihlášení do <em>editoru</em></h1>
+        <h1>Přihlášení do editoru</h1>
         <p className="muted small">Správa obsahu webů.</p>
         <LoginForm />
         <KontaktSpravce uvod="Zapomenuté heslo, porucha nebo dotazy: správce editoru" className="kontakt small muted" />

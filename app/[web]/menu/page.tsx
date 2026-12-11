@@ -7,6 +7,7 @@ import { kdy } from "@/lib/cas";
 import { modulMenu } from "@/lib/weby";
 import { zverejnitMenu } from "./actions";
 import NahratMenu from "./NahratMenu";
+import Zpet from "@/components/Zpet";
 
 export const metadata: Metadata = { title: "Týdenní menu" };
 /** Úprava obrázku + zápis na GitHub (víc volání API) potřebuje rezervu. */
@@ -24,6 +25,7 @@ export default async function MenuPage({ params }: { params: Promise<{ web: stri
   const vetev = w.vetev();
   return (
     <>
+      <Zpet href={`/${w.slug}`} kam={w.nazev} />
       <p className="crumbs"><Link href="/">Moje weby</Link> / <Link href={`/${w.slug}`}>{w.nazev}</Link></p>
       <h1>Týdenní menu</h1>
       {vetev !== "main" && (

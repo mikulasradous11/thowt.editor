@@ -13,7 +13,7 @@ export default async function SetupPage() {
     <div className="narrow" style={{ margin: "6vh auto 0" }}>
       <div className="panel">
         <img className="login-logo" src="/logo-thowt.png" alt="THOWT Productions" width={120} height={59} />
-        <h1>První <em>nastavení</em></h1>
+        <h1>První nastavení</h1>
         <p className="muted small">Založí prvního správce. Stránka funguje jen dokud v editoru není žádný uživatel.</p>
         <SetupForm />
       </div>

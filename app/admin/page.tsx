@@ -4,6 +4,7 @@ import { vyzadujAdmina } from "@/lib/auth";
 import { WEBY } from "@/lib/weby";
 import { NovyUzivatel, ResetHesla } from "./Formy";
 import { prepnoutAktivni, ulozitWeby } from "./actions";
+import Zpet from "@/components/Zpet";
 
 export const metadata: Metadata = { title: "Uživatelé" };
 
@@ -22,6 +23,7 @@ export default async function AdminPage() {
 
   return (
     <>
+      <Zpet href="/" kam="Moje weby" />
       <h1>Uživatelé</h1>
       <div className="panel">
         <h2>Nový uživatel</h2>

@@ -6,6 +6,7 @@ import { dnes, MAX_NADPIS, MAX_TEXT } from "@/lib/moduly/oznameni";
 import { modulOznameni } from "@/lib/weby";
 import { ulozitListu } from "../actions";
 import ListaForm from "../ListaForm";
+import Zpet from "@/components/Zpet";
 
 export const metadata: Metadata = { title: "Nová lišta" };
 export const maxDuration = 60;
@@ -19,6 +20,7 @@ export default async function NovaLista({ params }: { params: Promise<{ web: str
   const d = dnes();
   return (
     <>
+      <Zpet href={`/${w.slug}/oznameni`} kam="Oznámení" />
       <p className="crumbs">
         <Link href="/">Moje weby</Link> / <Link href={`/${w.slug}`}>{w.nazev}</Link> / <Link href={`/${w.slug}/oznameni`}>Oznámení</Link>
       </p>

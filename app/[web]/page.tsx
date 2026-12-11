@@ -2,16 +2,18 @@ import Link from "next/link";
 import { vyzadujWeb } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { kdy } from "@/lib/cas";
+import Zpet from "@/components/Zpet";
 
 export default async function WebPage({ params }: { params: Promise<{ web: string }> }) {
   const { web: slug } = await params;
-  const { w } = await vyzadujWeb(slug);
+  const { u, w } = await vyzadujWeb(slug);
   const zmeny = await q<{ id: number; summary: string; user_name: string; created_at: Date; commit_url: string | null }>(
     "SELECT id, summary, user_name, created_at, commit_url FROM changes WHERE site = $1 ORDER BY created_at DESC LIMIT 10",
     [w.slug],
   );
   return (
     <>
+      {(u.is_admin || u.weby.length > 1) && <Zpet href="/" kam="Moje weby" />}
       <p className="crumbs"><Link href="/">Moje weby</Link></p>
       <h1>{w.nazev}</h1>
       <div className="grid">

@@ -7,6 +7,7 @@ import { modulOznameni } from "@/lib/weby";
 import { prepnoutListu, smazatListu } from "./actions";
 import AkceListy from "./AkceListy";
 import ChybaHlaska from "@/components/ChybaHlaska";
+import Zpet from "@/components/Zpet";
 
 export const metadata: Metadata = { title: "Oznámení" };
 export const maxDuration = 60;
@@ -55,6 +56,7 @@ export default async function OznameniPage({
 
   return (
     <>
+      <Zpet href={`/${w.slug}`} kam={w.nazev} />
       <p className="crumbs"><Link href="/">Moje weby</Link> / <Link href={`/${w.slug}`}>{w.nazev}</Link></p>
       <div className="hlavicka">
         <h1>Oznámení na webu</h1>

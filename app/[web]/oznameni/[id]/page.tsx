@@ -6,6 +6,7 @@ import { MAX_NADPIS, MAX_TEXT, nactiListy } from "@/lib/moduly/oznameni";
 import { modulOznameni } from "@/lib/weby";
 import { ulozitListu } from "../actions";
 import ListaForm from "../ListaForm";
+import Zpet from "@/components/Zpet";
 
 export const metadata: Metadata = { title: "Upravit lištu" };
 export const maxDuration = 60;
@@ -22,6 +23,7 @@ export default async function UpravitListu({ params }: { params: Promise<{ web: 
   const texty = (t: Record<string, string> | undefined) => Object.fromEntries(m.jazyky.map((j) => [j.kod, t?.[j.kod] ?? ""]));
   return (
     <>
+      <Zpet href={`/${w.slug}/oznameni`} kam="Oznámení" />
       <p className="crumbs">
         <Link href="/">Moje weby</Link> / <Link href={`/${w.slug}`}>{w.nazev}</Link> / <Link href={`/${w.slug}/oznameni`}>Oznámení</Link>
       </p>
