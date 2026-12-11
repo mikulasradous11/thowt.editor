@@ -249,3 +249,10 @@ main.wrap > h1, .hlavicka h1 { margin-top: 4px; }
 .zpet:hover { border-color: var(--ink); background: var(--bg-elev); }
 .zpet svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .zpet + .crumbs { margin-top: 2px; }
+
+/* karty modulů, které teprve chystáme */
+.card.neaktivni { border-style: dashed; border-color: var(--line-strong); box-shadow: none; background: #fff; cursor: default; }
+.card.neaktivni:hover { transform: none; border-color: var(--line-strong); }
+.card.neaktivni h2 { color: var(--soft); }
+.karta-moduly { margin: 0; color: var(--soft); font-weight: 500; }
+.card p.muted { margin-bottom: 10px; }

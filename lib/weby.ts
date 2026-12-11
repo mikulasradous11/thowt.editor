@@ -34,6 +34,8 @@ export type Web = {
   /** Za jak dlouho se změna objeví na webu (server stahuje větev deploy cronem). */
   zpozdeni: string;
   moduly: Modul[];
+  /** Moduly, které teprve chystáme – v editoru se ukážou jako neaktivní karty „Připravujeme“. */
+  pripravujeme?: { nazev: string; popis: string }[];
 };
 
 export const WEBY: Web[] = [
@@ -64,6 +66,20 @@ export const WEBY: Web[] = [
       },
     ],
   },
+  {
+    slug: "nekopu",
+    nazev: "NEKOPU",
+    adresa: "https://nekopu.cz/",
+    owner: "mikulasradous11",
+    repo: "nekopu.cz-test",
+    vetev: () => process.env.NEKOPU_BRANCH || "main",
+    zpozdeni: "do 4 hodin",
+    moduly: [], // zatím jen ukázka; modul Blog přijde po zavedení generátoru blogu ve webu
+    pripravujeme: [
+      { nazev: "Blog", popis: "Nové články, úpravy textů a fotek, koncept a zveřejnění." },
+      { nazev: "Oznámení", popis: "Lišta na webu, např. dovolená nebo nová služba." },
+    ],
+  }
 ];
 
 export function web(slug: string): Web | null {

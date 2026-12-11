@@ -16,6 +16,12 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
       {(u.is_admin || u.weby.length > 1) && <Zpet href="/" kam="Moje weby" />}
       <p className="crumbs"><Link href="/">Moje weby</Link></p>
       <h1>{w.nazev}</h1>
+      <p className="muted small" style={{ marginTop: -6 }}>
+        <a href={w.adresa} target="_blank" rel="noreferrer">{new URL(w.adresa).host} ↗</a>
+      </p>
+      {w.moduly.length === 0 && (
+        <p className="msg info">Editor pro tento web připravujeme. Takhle bude vypadat – jednotlivé části se zpřístupní postupně.</p>
+      )}
       <div className="grid">
         {w.moduly.some((m) => m.typ === "tydenni-menu") && (
           <Link href={`/${w.slug}/menu`} className="panel card">
@@ -29,6 +35,13 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
             <p className="muted small">Lišta na webu, např. „Přes svátky máme zavřeno“</p>
           </Link>
         )}
+        {w.pripravujeme?.map((m) => (
+          <div key={m.nazev} className="panel card neaktivni" aria-disabled="true">
+            <h2>{m.nazev}</h2>
+            <p className="muted small">{m.popis}</p>
+            <span className="tag plan">Připravujeme</span>
+          </div>
+        ))}
       </div>
       <div className="panel">
         <h2>Poslední změny</h2>

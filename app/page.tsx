@@ -18,6 +18,13 @@ export default async function Home() {
             <Link key={w.slug} href={`/${w.slug}`} className="panel card">
               <h2>{w.nazev}</h2>
               <p className="muted small">{new URL(w.adresa).host}</p>
+              {w.moduly.length === 0 && w.pripravujeme?.length ? (
+                <span className="tag plan">Připravujeme</span>
+              ) : (
+                <p className="small karta-moduly">
+                  {w.moduly.map((m) => (m.typ === "tydenni-menu" ? "Týdenní menu" : "Oznámení")).join(" · ")}
+                </p>
+              )}
             </Link>
           ))}
         </div>
