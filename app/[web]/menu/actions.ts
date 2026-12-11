@@ -39,8 +39,8 @@ export async function zverejnitMenu(slug: string, _: Stav, fd: FormData): Promis
     );
     return {
       ok: okraje
-        ? "Menu je odeslané. Obrázek měl jiný poměr stran, proto jsme doplnili bílé okraje. Na webu bude do 15 minut."
-        : "Menu je odeslané. Na webu bude do 15 minut.",
+        ? `Menu je odeslané. Obrázek měl jiný poměr stran, proto jsme doplnili bílé okraje. Na webu bude ${w.zpozdeni}.`
+        : `Menu je odeslané. Na webu bude ${w.zpozdeni}.`,
       cas: Date.now(),
     };
   } catch (e) {

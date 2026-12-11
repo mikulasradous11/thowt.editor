@@ -17,7 +17,7 @@ Editor do serveru nikdy nesahá. Jen zapíše soubor do repozitáře webu; zbyte
    a jedním commitem zapíše `src/assets/tydenni-menu.png` + `dist/assets/tydenni-menu.png`.
    Autor commitu je „Jana Nováková přes THOWT editor“.
 3. Action ve webu sestaví web ze `src/`, zkontroluje ho (`tools/check_site.py` hlídá i rozměr a velikost menu)
-   a nahraje do větve `deploy`. Server si ji do 15 minut stáhne.
+   a nahraje do větve `deploy`. Server si ji stahuje cronem každé 4 hodiny, takže nové menu je na webu nejpozději do 4 hodin.
 
 Zkušební režim: s `VIAFERRATA_BRANCH=editor-test` jde všechno do větve `editor-test` → `deploy-test`,
 kterou server nestahuje. Na ostrý web se nic nedostane.

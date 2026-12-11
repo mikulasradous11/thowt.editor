@@ -10,6 +10,7 @@ type Props = {
   vyska: number;
   aktualniUrl: string;
   webUrl: string;
+  zpozdeni: string;
 };
 
 const MAX_UPLOAD = 3.8 * 1024 * 1024;
@@ -37,7 +38,7 @@ async function priprav(file: File, W: number, H: number): Promise<{ blob: Blob; 
   return { blob, okraje };
 }
 
-export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl }: Props) {
+export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl, zpozdeni }: Props) {
   const [stav, setStav] = useState<Stav>({});
   const [ceka, startTransition] = useTransition();
   const router = useRouter();
@@ -93,6 +94,7 @@ export default function NahratMenu({ akce, sirka, vyska, aktualniUrl, webUrl }: 
     <div className="menu-layout">
       <section className="panel" aria-labelledby="nove">
         <h2 id="nove">Nové menu</h2>
+        <p className="muted small">Na webu se objeví {zpozdeni} po zveřejnění, nahrávejte ho proto s předstihem.</p>
         {stav.ok && <p className="msg ok" role="status">{stav.ok}</p>}
         {(chyba || stav.chyba) && <p className="msg err" role="alert">{chyba || stav.chyba}</p>}
 

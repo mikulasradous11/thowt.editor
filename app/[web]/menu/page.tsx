@@ -35,6 +35,7 @@ export default async function MenuPage({ params }: { params: Promise<{ web: stri
         vyska={m.vyska}
         aktualniUrl={`/api/${w.slug}/menu`}
         webUrl={w.adresa}
+        zpozdeni={w.zpozdeni}
       />
       <div className="panel">
         <h2>Historie</h2>

@@ -21,6 +21,12 @@ export default async function WebPage({ params }: { params: Promise<{ web: strin
             <p className="muted small">Nahrát nové menu na web</p>
           </Link>
         )}
+        {w.moduly.some((m) => m.typ === "oznameni") && (
+          <Link href={`/${w.slug}/oznameni`} className="panel card">
+            <h2>Oznámení</h2>
+            <p className="muted small">Lišta na webu, např. „Přes svátky máme zavřeno“</p>
+          </Link>
+        )}
       </div>
       <div className="panel">
         <h2>Poslední změny</h2>
