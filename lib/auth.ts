@@ -20,6 +20,8 @@ export type Uzivatel = {
   is_admin: boolean;
   must_change_password: boolean;
   weby: string[];
+  /** vlastní štítky („Majitel“, „Správce“ …), jen popisek */
+  stitky: string[];
 };
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -100,7 +102,7 @@ export async function aktualniUzivatel(): Promise<Uzivatel | null> {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   const u = await one<Omit<Uzivatel, "weby">>(
-    `SELECT u.id, u.email, u.name, u.is_admin, u.must_change_password
+    `SELECT u.id, u.email, u.name, u.is_admin, u.must_change_password, u.labels AS stitky
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = $1 AND s.expires_at > now() AND NOT u.disabled`,
     [sha(t)],

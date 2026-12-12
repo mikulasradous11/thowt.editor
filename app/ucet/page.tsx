@@ -5,6 +5,7 @@ import HesloForm from "./HesloForm";
 import KontaktSpravce from "@/components/KontaktSpravce";
 import Zpet from "@/components/Zpet";
 import PrehledSpravce from "./PrehledSpravce";
+import { stitkyKZobrazeni } from "@/lib/stitky";
 
 export const metadata: Metadata = { title: "Můj účet" };
 
@@ -23,8 +24,11 @@ export default async function UcetPage() {
         <div className="panel">
           <h2>Typ účtu</h2>
           <p className="typ-uctu">
-            <span className={u.is_admin ? "tag admin" : "tag"}>{u.is_admin ? "Správce" : "Uživatel"}</span>
+            {stitkyKZobrazeni(u).map((s) => <span key={s} className="tag admin">{s}</span>)}
           </p>
+          {u.stitky.length > 0 && (
+            <p className="small" style={{ margin: "0 0 6px" }}><strong>Oprávnění:</strong> {u.is_admin ? "správce" : "uživatel"}</p>
+          )}
           <p className="muted small">
             {u.is_admin
               ? "Vidíte všechny weby, zakládáte účty, nastavujete přístupy a obnovujete hesla."

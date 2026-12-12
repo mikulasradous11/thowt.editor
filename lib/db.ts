@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS changes (
 CREATE INDEX IF NOT EXISTS changes_site ON changes (site, created_at DESC);
 CREATE INDEX IF NOT EXISTS changes_created ON changes (created_at DESC);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS labels TEXT[] NOT NULL DEFAULT '{}';
 `;
 
 const g = globalThis as unknown as { __thowtDb?: Promise<Runner> };

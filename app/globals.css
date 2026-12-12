@@ -415,3 +415,8 @@ table.zmeny { min-width: 620px; }
   .sekce table td { border: 0; padding: 0; }
   .sekce table td:first-child { grid-column: 1 / -1; }
 }
+.stitky { margin: 6px 0 2px; }
+.stitky .tag { margin-bottom: 4px; }
+.stitky-form { display: grid; gap: 8px; margin-top: 8px; max-width: 320px; }
+.stitky-form p { margin: 0; }
+.stitky-form .btn { justify-self: start; }

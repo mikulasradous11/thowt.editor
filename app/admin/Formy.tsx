@@ -31,6 +31,11 @@ export function NovyUzivatel({ weby }: { weby: { slug: string; nazev: string }[]
           <input id="n-email" name="email" type="email" required autoComplete="off" defaultValue={h?.email} />
         </div>
       </div>
+      <div className="field">
+        <label htmlFor="n-stitky">Štítky <span className="muted" style={{ fontWeight: 400 }}>(nepovinné)</span></label>
+        <input id="n-stitky" name="stitky" type="text" placeholder="např. Majitel, Správce" defaultValue={h?.stitky} maxLength={120} />
+        <p className="muted small" style={{ margin: "6px 0 0" }}>Jen popisek u jména, oddělte čárkou. Oprávnění nemění, ta nastavíte níže.</p>
+      </div>
       <fieldset className="field" style={{ border: 0, padding: 0, margin: "0 0 16px" }}>
         <legend style={{ fontWeight: 600, fontSize: "0.92rem", marginBottom: 6 }}>Přístup k webům</legend>
         {weby.map((w) => (
